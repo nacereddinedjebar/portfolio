@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+.DS_Store
+
+# Raw unsanitized local assets & root duplicate installer (excluded from Git; sanitized assets live in public/ and src/)
+/ConfigOps_Setup_v2.0.0.exe
+PS Scripts/
+ConfigOpsDoc/
+ConfigOpsScreenshoots/
+newfct/
+Nacereddine Djebar - Senior Workspace Engineer.pdf
