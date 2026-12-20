@@ -60,7 +60,7 @@ export function Footer() {
           <Eye className="h-3.5 w-3.5 text-cyan-500" />
           <span className="text-slate-500 dark:text-slate-400">VISITORS:</span>
           <span className="font-bold tabular-nums text-slate-900 dark:text-white">
-            {visits !== null ? (visits + 523).toLocaleString() : '—'}
+            {visits !== null ? visits.toLocaleString() : '—'}
           </span>
         </div>
 
