@@ -11,6 +11,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { GitHubSection } from './components/GitHubSection';
 import { ResumeContactSection } from './components/ResumeContactSection';
 import { Footer } from './components/Footer';
+import { MobileSectionsProvider, MobileSectionsToolbar } from './context/MobileSectionsContext';
 
 export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -33,22 +34,25 @@ export function App() {
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-[#040711] dark:text-slate-100">
-      <Navbar theme={theme} onToggleTheme={toggleTheme} />
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <AchievementsSection />
-        <ConfigOpsSection />
-        <ScriptsSection />
-        <CertificationsSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <GitHubSection />
-        <ResumeContactSection />
-      </main>
-      <Footer />
-    </div>
+    <MobileSectionsProvider>
+      <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-[#040711] dark:text-slate-100">
+        <Navbar theme={theme} onToggleTheme={toggleTheme} />
+        <main>
+          <HeroSection />
+          <MobileSectionsToolbar />
+          <AboutSection />
+          <AchievementsSection />
+          <ConfigOpsSection />
+          <ScriptsSection />
+          <CertificationsSection />
+          <SkillsSection />
+          <ProjectsSection />
+          <GitHubSection />
+          <ResumeContactSection />
+        </main>
+        <Footer />
+      </div>
+    </MobileSectionsProvider>
   );
 }
 

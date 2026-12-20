@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink, GitBranch, Github, RefreshCw, Star } from 'lucide-react';
 import { PROFILE } from '../config/profile';
+import { MobileSectionToggle, useMobileSections } from '../context/MobileSectionsContext';
 
 interface GitHubRepo {
   id: number;
@@ -14,6 +15,8 @@ interface GitHubRepo {
 }
 
 export function GitHubSection() {
+  const { isSectionOpen } = useMobileSections();
+  const open = isSectionOpen('github');
   const [username, setUsername] = useState(PROFILE.githubUsername);
   const [inputHandle, setInputHandle] = useState(PROFILE.githubUsername);
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
@@ -56,10 +59,14 @@ export function GitHubSection() {
   return (
     <section
       id="github"
-      className="border-y border-slate-200/80 bg-slate-100/60 py-16 dark:border-slate-800/80 dark:bg-[#060b18]"
+      className={`border-y border-slate-200/80 bg-slate-100/60 dark:border-slate-800/80 dark:bg-[#060b18] ${
+        open ? 'py-6 md:py-16' : 'py-2.5 md:py-16'
+      }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-cyan-500/20 dark:bg-slate-900/70">
+        <MobileSectionToggle sectionId="github" code="Live Sync" title="GitHub Repositories" badge="API" />
+
+        <div className={`${open ? 'mt-5 block' : 'hidden md:block'} rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-cyan-500/20 dark:bg-slate-900/70`}>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { BookOpen, Check, Code2, Copy, Download, FileCode2, Search, ShieldCheck, Terminal, X } from 'lucide-react';
 import { POWERSHELL_SCRIPTS, type PowerShellScript, type ScriptCategory } from '../data/scripts';
+import { MobileSectionToggle, useMobileSections } from '../context/MobileSectionsContext';
 
 const CATEGORIES: ('All' | ScriptCategory)[] = [
   'All',
@@ -12,8 +13,11 @@ const CATEGORIES: ('All' | ScriptCategory)[] = [
 ];
 
 export function ScriptsSection() {
+  const { isSectionOpen } = useMobileSections();
+  const open = isSectionOpen('scripts');
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'All' | ScriptCategory>('All');
+  const [showAllScripts, setShowAllScripts] = useState(false);
   const [selectedScript, setSelectedScript] = useState<PowerShellScript | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -53,13 +57,26 @@ export function ScriptsSection() {
     URL.revokeObjectURL(url);
   };
 
+  const isFiltered = query.trim().length > 0 || category !== 'All';
+  const displayedScripts = isFiltered || showAllScripts ? filtered : filtered.slice(0, 6);
+
   return (
     <section
       id="scripts"
-      className="border-y border-slate-200/80 bg-slate-100/60 py-20 dark:border-slate-800/80 dark:bg-[#060b18]"
+      className={`border-y border-slate-200/80 bg-slate-100/60 dark:border-slate-800/80 dark:bg-[#060b18] ${
+        open ? 'py-6 md:py-20' : 'py-2.5 md:py-20'
+      }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <MobileSectionToggle
+          sectionId="scripts"
+          code="04 // Automation Repository"
+          title="PowerShell Script Vault"
+          badge={`${POWERSHELL_SCRIPTS.length} Scripts`}
+        />
+
+        <div className={open ? 'mt-5 block' : 'hidden md:block'}>
+        <div className="mb-8 hidden flex-col gap-4 md:flex lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
               04 // Production Automation Repository
@@ -119,7 +136,7 @@ export function ScriptsSection() {
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((script) => (
+            {displayedScripts.map((script) => (
               <article
                 key={script.id}
                 className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-500/40 dark:border-slate-800 dark:bg-slate-900/70"
@@ -197,6 +214,21 @@ export function ScriptsSection() {
             ))}
           </div>
         )}
+
+        {!isFiltered && filtered.length > 6 && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllScripts((prev) => !prev)}
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-5 py-2.5 font-mono text-xs font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
+            >
+              {showAllScripts
+                ? 'Show Compact Preview (6)'
+                : `Show All ${filtered.length} PowerShell Scripts (+${filtered.length - 6} more)`}
+            </button>
+          </div>
+        )}
+        </div>
       </div>
 
       {/* Script Detail Modal */}

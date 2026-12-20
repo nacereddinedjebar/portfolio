@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Award, BookMarked, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-react';
 import { CERTIFICATIONS, TRAINING_COURSES, type CertCategory } from '../data/certifications';
+import { MobileSectionToggle, useMobileSections } from '../context/MobileSectionsContext';
 
 const CERT_FILTERS: ('All' | CertCategory)[] = [
   'All',
@@ -18,16 +19,32 @@ const LEVEL_STYLES: Record<string, string> = {
 };
 
 export function CertificationsSection() {
+  const { isSectionOpen } = useMobileSections();
+  const open = isSectionOpen('certifications');
   const [filter, setFilter] = useState<'All' | CertCategory>('All');
+  const [showAllCerts, setShowAllCerts] = useState(false);
   const [showTraining, setShowTraining] = useState(false);
 
   const visibleCerts =
     filter === 'All' ? CERTIFICATIONS : CERTIFICATIONS.filter((c) => c.category === filter);
+  const displayedCerts =
+    filter === 'All' && !showAllCerts ? visibleCerts.slice(0, 8) : visibleCerts;
 
   return (
-    <section id="certifications" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <section
+      id="certifications"
+      className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${open ? 'py-6 md:py-20' : 'py-2.5 md:py-20'}`}
+    >
+      <MobileSectionToggle
+        sectionId="certifications"
+        code="05 // Verified Credentials"
+        title="Certification Gallery"
+        badge={`${CERTIFICATIONS.length} Certs`}
+      />
+
+      <div className={open ? 'mt-5 block' : 'hidden md:block'}>
       <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
+        <div className="hidden md:block">
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
             05 // Verified Credentials
           </span>
@@ -59,7 +76,7 @@ export function CertificationsSection() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {visibleCerts.map((cert) => (
+        {displayedCerts.map((cert) => (
           <article
             key={cert.id}
             className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-500/40 dark:border-slate-800 dark:bg-slate-900/65"
@@ -95,6 +112,20 @@ export function CertificationsSection() {
           </article>
         ))}
       </div>
+
+      {filter === 'All' && visibleCerts.length > 8 && (
+        <div className="mt-6 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAllCerts((prev) => !prev)}
+            className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/35 bg-cyan-500/10 px-5 py-2.5 font-mono text-xs font-semibold text-cyan-700 transition hover:bg-cyan-500/20 dark:text-cyan-300"
+          >
+            {showAllCerts
+              ? 'Show Compact View (8)'
+              : `Show All ${visibleCerts.length} Certifications (+${visibleCerts.length - 8} more)`}
+          </button>
+        </div>
+      )}
 
       {/* Expandable IT Training Courses */}
       <div className="mt-10 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/60">
@@ -134,6 +165,7 @@ export function CertificationsSection() {
             ))}
           </div>
         )}
+      </div>
       </div>
     </section>
   );

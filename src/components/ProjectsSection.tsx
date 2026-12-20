@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, FolderGit2, Layers, Search, Sparkles, X } from 'lucide-react';
 import { PROJECTS, type ProjectCategory, type ProjectItem } from '../data/projects';
+import { MobileSectionToggle, useMobileSections } from '../context/MobileSectionsContext';
 
 const CATEGORIES: ProjectCategory[] = [
   'All',
@@ -11,6 +12,8 @@ const CATEGORIES: ProjectCategory[] = [
 ];
 
 export function ProjectsSection() {
+  const { isSectionOpen } = useMobileSections();
+  const open = isSectionOpen('projects');
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<ProjectCategory>('All');
   const [selected, setSelected] = useState<ProjectItem | null>(null);
@@ -30,8 +33,19 @@ export function ProjectsSection() {
   }, [query, category]);
 
   return (
-    <section id="projects" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <section
+      id="projects"
+      className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${open ? 'py-6 md:py-20' : 'py-2.5 md:py-20'}`}
+    >
+      <MobileSectionToggle
+        sectionId="projects"
+        code="07 // Infrastructure Builds"
+        title="Interactive Projects"
+        badge={`${PROJECTS.length} Builds`}
+      />
+
+      <div className={open ? 'mt-5 block' : 'hidden md:block'}>
+      <div className="mb-8 hidden flex-col gap-4 md:flex lg:flex-row lg:items-end lg:justify-between">
         <div>
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
             07 // Systems &amp; Infrastructure Builds
@@ -228,6 +242,7 @@ export function ProjectsSection() {
           </div>
         </div>
       )}
+      </div>
     </section>
   );
 }

@@ -1,14 +1,28 @@
 import { Award, Gauge, Zap } from 'lucide-react';
 import { ACHIEVEMENTS } from '../data/achievements';
+import { MobileSectionToggle, useMobileSections } from '../context/MobileSectionsContext';
 
 export function AchievementsSection() {
+  const { isSectionOpen } = useMobileSections();
+  const open = isSectionOpen('achievements');
+
   return (
     <section
       id="achievements"
-      className="border-y border-slate-200/80 bg-slate-100/60 py-20 dark:border-slate-800/80 dark:bg-[#060b18]"
+      className={`border-y border-slate-200/80 bg-slate-100/60 dark:border-slate-800/80 dark:bg-[#060b18] ${
+        open ? 'py-6 md:py-20' : 'py-2.5 md:py-20'
+      }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <MobileSectionToggle
+          sectionId="achievements"
+          code="02 // Engineering Impact"
+          title="Key Achievements"
+          badge={`${ACHIEVEMENTS.length} Highlights`}
+        />
+
+        <div className={open ? 'mt-5 block' : 'hidden md:block'}>
+        <div className="mb-12 hidden flex-col gap-3 md:flex md:flex-row md:items-end md:justify-between">
           <div>
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
               02 // Measurable Engineering Impact
@@ -60,6 +74,7 @@ export function AchievementsSection() {
         <div className="mt-8 flex items-center justify-center gap-2 text-center font-mono text-xs text-slate-500 dark:text-slate-400">
           <Award className="h-4 w-4 text-cyan-500" />
           <span>Benchmarks verified in staging SCCM Current Branch environment across up to 1,000 endpoints.</span>
+        </div>
         </div>
       </div>
     </section>

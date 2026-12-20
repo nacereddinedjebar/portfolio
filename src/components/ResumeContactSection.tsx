@@ -3,14 +3,24 @@ import { PROFILE, EXPERIENCE } from '../config/profile';
 import { CERTIFICATIONS } from '../data/certifications';
 import { CONFIGOPS_META } from '../data/configops';
 import { POWERSHELL_SCRIPTS } from '../data/scripts';
+import { MobileSectionToggle, useMobileSections } from '../context/MobileSectionsContext';
 
 export function ResumeContactSection() {
+  const { isSectionOpen } = useMobileSections();
+  const resumeOpen = isSectionOpen('resume');
+  const contactOpen = isSectionOpen('contact');
+
   return (
     <>
       {/* Executive Resume Summary Section (No private PDF / PII exposed) */}
-      <section id="resume" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900/70">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <section
+        id="resume"
+        className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${resumeOpen ? 'py-6 md:py-20' : 'py-2.5 md:py-20'}`}
+      >
+        <MobileSectionToggle sectionId="resume" code="08 // Executive Summary" title="Resume Overview" badge="12+ Yrs" />
+
+        <div className={`${resumeOpen ? 'mt-5 block' : 'hidden md:block'} rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900/70`}>
+          <div className="hidden flex-col gap-6 md:flex lg:flex-row lg:items-center lg:justify-between">
             <div>
               <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
                 08 // Executive Credentials Summary
@@ -97,10 +107,20 @@ export function ResumeContactSection() {
       {/* Contact & LinkedIn Section */}
       <section
         id="contact"
-        className="border-t border-slate-200/80 bg-slate-100/60 py-20 dark:border-slate-800/80 dark:bg-[#060b18]"
+        className={`border-t border-slate-200/80 bg-slate-100/60 dark:border-slate-800/80 dark:bg-[#060b18] ${
+          contactOpen ? 'py-6 md:py-20' : 'py-2.5 md:py-20'
+        }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
+          <MobileSectionToggle
+            sectionId="contact"
+            code="09 // Global Channels"
+            title="Connect & LinkedIn"
+            badge="LinkedIn & Email"
+          />
+
+          <div className={contactOpen ? 'mt-5 block' : 'hidden md:block'}>
+          <div className="mb-10 hidden md:block">
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
               09 // Global Professional Channels
             </span>
@@ -220,6 +240,7 @@ export function ResumeContactSection() {
                 </a>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </section>

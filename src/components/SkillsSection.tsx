@@ -1,5 +1,6 @@
 import { Cpu, Database, Lock, Terminal } from 'lucide-react';
 import { SKILL_GROUPS, type SkillGroup } from '../data/skills';
+import { MobileSectionToggle, useMobileSections } from '../context/MobileSectionsContext';
 
 const ICONS: Record<string, typeof Cpu> = {
   'endpoint-uem': Cpu,
@@ -16,13 +17,26 @@ const ACCENT_MAP: Record<SkillGroup['accent'], string> = {
 };
 
 export function SkillsSection() {
+  const { isSectionOpen } = useMobileSections();
+  const open = isSectionOpen('skills');
+
   return (
     <section
       id="skills"
-      className="border-y border-slate-200/80 bg-slate-100/60 py-20 dark:border-slate-800/80 dark:bg-[#060b18]"
+      className={`border-y border-slate-200/80 bg-slate-100/60 dark:border-slate-800/80 dark:bg-[#060b18] ${
+        open ? 'py-6 md:py-20' : 'py-2.5 md:py-20'
+      }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <MobileSectionToggle
+          sectionId="skills"
+          code="06 // Technical Matrix"
+          title="Technical Skills"
+          badge={`${SKILL_GROUPS.length} Domains`}
+        />
+
+        <div className={open ? 'mt-5 block' : 'hidden md:block'}>
+        <div className="mb-12 hidden flex-col gap-3 md:flex md:flex-row md:items-end md:justify-between">
           <div>
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
               06 // Technical Matrix
@@ -79,6 +93,7 @@ export function SkillsSection() {
               </div>
             );
           })}
+        </div>
         </div>
       </div>
     </section>

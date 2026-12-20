@@ -1,10 +1,20 @@
 import { Briefcase, Globe, GraduationCap, Languages, Shield } from 'lucide-react';
 import { EDUCATION, EXPERIENCE, PROFILE } from '../config/profile';
+import { MobileSectionToggle, useMobileSections } from '../context/MobileSectionsContext';
 
 export function AboutSection() {
+  const { isSectionOpen } = useMobileSections();
+  const open = isSectionOpen('about');
+
   return (
-    <section id="about" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+    <section
+      id="about"
+      className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${open ? 'py-6 md:py-20' : 'py-2.5 md:py-20'}`}
+    >
+      <MobileSectionToggle sectionId="about" code="01 // Operator Profile" title="About Me" badge="12+ Yrs" />
+
+      <div className={open ? 'mt-5 block' : 'hidden md:block'}>
+        <div className="mb-12 hidden flex-col gap-3 md:flex md:flex-row md:items-end md:justify-between">
         <div>
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
             01 // Operator Profile &amp; Career Log
@@ -144,6 +154,7 @@ export function AboutSection() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

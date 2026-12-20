@@ -21,6 +21,7 @@ import {
   CONFIGOPS_SECURITY_PILLARS,
   type ConfigOpsScreenshot,
 } from '../data/configops';
+import { MobileSectionToggle, useMobileSections } from '../context/MobileSectionsContext';
 
 type TabId = 'capabilities' | 'screenshots' | 'benchmarks';
 type ScreenshotFilter = 'All' | ConfigOpsScreenshot['category'];
@@ -36,8 +37,11 @@ const SCREENSHOT_CATEGORIES: ScreenshotFilter[] = [
 ];
 
 export function ConfigOpsSection() {
+  const { isSectionOpen } = useMobileSections();
+  const open = isSectionOpen('tools');
   const [activeTab, setActiveTab] = useState<TabId>('capabilities');
   const [imgFilter, setImgFilter] = useState<ScreenshotFilter>('All');
+  const [showAllShots, setShowAllShots] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -45,6 +49,8 @@ export function ConfigOpsSection() {
     imgFilter === 'All'
       ? CONFIGOPS_SCREENSHOTS
       : CONFIGOPS_SCREENSHOTS.filter((s) => s.category === imgFilter);
+  const displayedScreenshots =
+    imgFilter === 'All' && !showAllShots ? filteredScreenshots.slice(0, 6) : filteredScreenshots;
 
   const mailtoHref = `mailto:${CONFIGOPS_META.contactEmail}?subject=${encodeURIComponent(
     CONFIGOPS_META.licensingSubject
@@ -84,9 +90,20 @@ export function ConfigOpsSection() {
   const activeShot = lightboxIndex !== null ? filteredScreenshots[lightboxIndex] : null;
 
   return (
-    <section id="tools" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <section
+      id="tools"
+      className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${open ? 'py-6 md:py-20' : 'py-2.5 md:py-20'}`}
+    >
+      <MobileSectionToggle
+        sectionId="tools"
+        code="03 // Flagship Enterprise Tooling"
+        title={CONFIGOPS_META.name}
+        badge={`v${CONFIGOPS_META.version}`}
+      />
+
+      <div className={open ? 'mt-5 block' : 'hidden md:block'}>
       {/* Header */}
-      <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="mb-10 hidden flex-col gap-4 md:flex lg:flex-row lg:items-end lg:justify-between">
         <div>
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
             03 // Flagship Enterprise Tooling
@@ -268,7 +285,7 @@ export function ConfigOpsSection() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredScreenshots.map((shot, idx) => (
+            {displayedScreenshots.map((shot, idx) => (
               <div
                 key={shot.id}
                 className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-500/40 dark:border-slate-800 dark:bg-slate-900/70"
@@ -316,6 +333,20 @@ export function ConfigOpsSection() {
               </div>
             ))}
           </div>
+
+          {imgFilter === 'All' && filteredScreenshots.length > 6 && (
+            <div className="mt-6 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllShots((prev) => !prev)}
+                className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/35 bg-cyan-500/10 px-5 py-2.5 font-mono text-xs font-semibold text-cyan-700 transition hover:bg-cyan-500/20 dark:text-cyan-300"
+              >
+                {showAllShots
+                  ? 'Show Compact Gallery (6)'
+                  : `Show All ${filteredScreenshots.length} Screenshots (+${filteredScreenshots.length - 6} more)`}
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -478,6 +509,7 @@ export function ConfigOpsSection() {
           </div>
         </div>
       )}
+      </div>
     </section>
   );
 }
