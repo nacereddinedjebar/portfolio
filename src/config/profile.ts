@@ -30,7 +30,7 @@ export const PROFILE = {
     { name: 'English', level: 'Proficient' },
   ],
   githubUsername: 'nacereddinedjebar',
-  linkedinUrl: 'https://qa.linkedin.com/in/nacereddinedjebar',
+  linkedinUrl: 'https://www.linkedin.com/in/nacereddinedjebar',
   heroStats: [
     { label: 'Enterprise Experience', value: '12+ Yrs', sub: 'Banking, Gov & MSP' },
     { label: 'IT Certifications', value: '14 Certs', sub: 'Microsoft Expert & Security' },
